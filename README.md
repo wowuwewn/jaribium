@@ -97,7 +97,3 @@ docker run -p 8080:8080 jaribium
 | --- | --- | --- |
 | `PORT` | `8080` | 서버 포트 |
 | `DEMO_DATA` | `true` | 시연용 신청 2건 추가 여부 |
-
-## 배포 링크
-
-https://jaribium.onrender.com
