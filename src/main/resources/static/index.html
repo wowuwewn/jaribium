@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자리비움</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#slots">자리비움</a>
+    <nav>
+      <a href="#slots">현황</a>
+      <a href="#apply">신청</a>
+      <a href="#mine">내 신청</a>
+    </nav>
+    <div class="account">
+      <a id="login-link" href="#login">로그인</a>
+      <span id="nickname" hidden></span>
+      <button id="logout" class="link" type="button" hidden>로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p id="message" class="message" role="status" hidden></p>
+
+  <section id="slots" class="view" hidden>
+    <h1>공동 반출 현황</h1>
+    <p class="lead">같은 지역·날짜·시간대에 3건이 모이면 공동 작업 후보가 됩니다.</p>
+    <ul id="slot-list" class="list"></ul>
+  </section>
+
+  <section id="apply" class="view" hidden>
+    <h1>가구 반출 신청</h1>
+    <form id="apply-form">
+      <label>반출할 가구
+        <input name="furniture" maxlength="50" placeholder="예: 침대 프레임" required>
+      </label>
+      <label>지역
+        <select name="area" required>
+          <option value="JUKJEON_A">죽전 A구역</option>
+          <option value="JUKJEON_B">죽전 B구역</option>
+          <option value="JUKJEON_C">죽전 C구역</option>
+        </select>
+      </label>
+      <label>날짜
+        <input name="removalDate" type="date" required>
+      </label>
+      <label>시간대
+        <select name="timeSlot" required>
+          <option value="MORNING">오전 9~12시</option>
+          <option value="AFTERNOON">오후 1~5시</option>
+          <option value="EVENING">저녁 6~9시</option>
+        </select>
+      </label>
+      <button type="submit">신청하기</button>
+    </form>
+  </section>
+
+  <section id="mine" class="view" hidden>
+    <h1>내 신청</h1>
+    <ul id="request-list" class="list"></ul>
+  </section>
+
+  <section id="login" class="view" hidden>
+    <h1>로그인</h1>
+    <form id="login-form">
+      <label>아이디
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>비밀번호
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">로그인</button>
+    </form>
+    <p class="switch">처음이신가요? <a href="#join">회원가입</a></p>
+  </section>
+
+  <section id="join" class="view" hidden>
+    <h1>회원가입</h1>
+    <form id="join-form">
+      <label>아이디
+        <input name="username" autocomplete="username" pattern="[a-z0-9]{4,20}"
+               title="영문 소문자와 숫자 4~20자" placeholder="영문 소문자와 숫자 4~20자" required>
+      </label>
+      <label>비밀번호
+        <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64"
+               placeholder="8자 이상" required>
+      </label>
+      <label>닉네임
+        <input name="nickname" maxlength="20" required>
+      </label>
+      <button type="submit">가입하기</button>
+    </form>
+    <p class="switch">이미 가입하셨나요? <a href="#login">로그인</a></p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
