@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: jaribium
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/slots
+    envVars:
+      - key: DEMO_DATA
+        value: "true"
