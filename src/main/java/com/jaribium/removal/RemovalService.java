@@ -14,7 +14,6 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class RemovalService {
-    // 학습과 시연을 위한 임시 기준
     private static final int CANDIDATE_COUNT = 3;
 
     private final RemovalRequestRepository requestRepository;
