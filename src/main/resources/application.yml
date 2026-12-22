@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8080}
+  # 배포 환경의 프록시가 전달하는 HTTPS 정보를 반영한다.
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:jaribium
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create
+
+app:
+  # 시작할 때 시연용 신청 2건을 넣는다.
+  demo-data: ${DEMO_DATA:true}

@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+out/
+.vscode/
+
+# 환경변수, 비밀 값
+.env
+.env.*
+application-secret.yml
+
+# H2, 로그
+*.mv.db
+*.trace.db
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
