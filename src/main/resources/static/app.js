@@ -2,11 +2,16 @@ const $ = (selector) => document.querySelector(selector);
 const loginRequired = ['apply', 'mine'];
 let me = null;
 
+function csrfToken() {
+  return document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
+}
+
 async function api(path, { method = 'GET', body } = {}) {
   const headers = {};
   if (method !== 'GET') {
-    const token = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
-    if (token) headers['X-XSRF-TOKEN'] = decodeURIComponent(token[1]);
+    // 로그아웃하면 토큰이 지워지므로, 없으면 조회 요청으로 새로 받는다.
+    if (!csrfToken()) await fetch('/api/v1/slots');
+    headers['X-XSRF-TOKEN'] = csrfToken() ?? '';
   }
   // 로그인은 폼 형식, 나머지는 JSON으로 보낸다.
   if (body && !(body instanceof URLSearchParams)) {
